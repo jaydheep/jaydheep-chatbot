@@ -15,62 +15,99 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 520px at 90% -8%,rgba(255,79,216,.22),transparent 70%),radial-gradient(720px 520px at -8% 35%,rgba(139,92,255,.26),transparent 70%),radial-gradient(600px 420px at 70% 105%,rgba(61,255,192,.13),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 520px at 90% -8%,rgba(255,79,216,.24),transparent 70%),radial-gradient(720px 520px at -8% 35%,rgba(139,92,255,.28),transparent 70%),radial-gradient(600px 420px at 70% 105%,rgba(61,255,192,.14),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 8%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0,#000 8%,transparent 70%)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--m);outline-offset:3px;border-radius:8px}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));max-width:900px;width:100%;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:920px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;font:800 .9rem var(--display)}
+.logo{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;font:800 .9rem var(--display)}
+.logo::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--m);border-right-color:var(--p);animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .brand b{display:block;font:800 1.1rem/1.1 var(--display);letter-spacing:-.02em}
 .brand small{display:flex;align-items:center;gap:7px;color:var(--muted);font:500 .74rem var(--mono)}
 .brand small i{width:7px;height:7px;border-radius:50%;background:var(--m);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px transparent}0%{box-shadow:0 0 0 0 var(--m)}}
-.back{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:.9rem;transition:border-color .2s,transform .2s}
-.back:hover{border-color:var(--m);transform:translateY(-2px)}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--m)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.acts{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .9rem var(--body);text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.pill:hover{border-color:var(--m);transform:translateY(-2px)}
+#reset{display:none}
+.started #reset{display:inline-flex}
 
-main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
-.card{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:28px;border:1.5px solid transparent;overflow:hidden;
- background:linear-gradient(rgba(10,9,24,.9),rgba(10,9,24,.9)) padding-box,var(--grad) border-box;box-shadow:0 40px 120px -36px rgba(139,92,255,.7)}
-#list{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:20px;overscroll-behavior:contain}
-.msg{max-width:84%;padding:11px 16px;border-radius:20px;white-space:pre-wrap;word-break:break-word;animation:pop .25s ease}
+main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:920px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:30px;border:1.5px solid transparent;overflow:hidden;
+ background:linear-gradient(rgba(10,9,24,.9),rgba(10,9,24,.9)) padding-box,var(--grad) border-box;box-shadow:0 44px 130px -36px rgba(139,92,255,.75)}
+#list{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding:22px;overscroll-behavior:contain;scroll-behavior:smooth}
+
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:auto 0;padding:8px 0}
+.started .hero{display:none}
+.orb{display:grid;place-items:center;width:104px;height:104px;margin-bottom:8px;border-radius:50%;color:#fff;font:800 1.45rem var(--display);
+ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55),transparent 42%),var(--grad);
+ box-shadow:0 0 0 8px rgba(139,92,255,.16),0 0 0 18px rgba(61,255,192,.07),0 26px 70px -12px var(--v);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{font:800 clamp(1.5rem,4.4vw,2.2rem)/1.15 var(--display);letter-spacing:-.03em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:44ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:640px;margin-top:18px}
+.grid button{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 .92rem/1.3 var(--body);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.grid button i{flex:none;font-style:normal;font-size:1.35rem}
+.grid button:hover{border-color:var(--m);transform:translateY(-3px);box-shadow:0 16px 34px -18px var(--m)}
+
+.row{display:flex;align-items:flex-end;gap:10px}
+.row.user{justify-content:flex-end}
+.mini{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font:800 .62rem var(--display)}
+.msg{max-width:80%;padding:12px 17px;border-radius:22px;word-break:break-word;animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.bot{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px;background:var(--card)}
-.user{align-self:flex-end;border-bottom-right-radius:6px;background:var(--grad);color:#fff}
+.bot .msg{border:1px solid var(--line);border-bottom-left-radius:6px;background:var(--card);box-shadow:0 12px 30px -20px #000}
+.user .msg{border-bottom-right-radius:6px;background:var(--grad);color:#fff;box-shadow:0 16px 34px -16px var(--v)}
+.msg p{margin:0}
+.msg p+p,.msg ul{margin-top:8px}
+.msg ul{padding-left:20px;display:grid;gap:4px}
 .msg a{color:var(--m);text-underline-offset:3px}
-.user a{color:#fff}
-.typing{display:flex;gap:5px;padding:15px 17px}
+.user .msg a{color:#fff}
+.msg.live>:last-child::after{content:"";display:inline-block;width:8px;height:1.05em;margin-left:3px;vertical-align:-3px;border-radius:2px;background:var(--m);animation:caret .9s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+.typing{display:inline-flex;gap:5px;padding:6px 2px}
 .typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1.1s ease-in-out infinite}
 .typing span:nth-child(2){animation-delay:.15s}
 .typing span:nth-child(3){animation-delay:.3s}
 @keyframes dot{40%{transform:translateY(-5px);background:var(--m)}}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 14px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 .9rem var(--body);cursor:pointer;transition:border-color .2s,transform .2s}
-#chips button:hover{border-color:var(--m);transform:translateY(-2px)}
-form{display:flex;gap:10px;padding:14px 16px 8px;border-top:1px solid var(--line)}
-input{flex:1;min-width:0;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 1rem var(--body)}
+
+form{display:flex;gap:10px;padding:14px 18px 8px;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;padding:15px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 1rem var(--body)}
 input:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 4px rgba(61,255,192,.18)}
-form button{flex:none;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--grad);color:#fff;cursor:pointer;transition:transform .2s,filter .2s}
-form button:hover:not(:disabled){transform:scale(1.08)}
+form button{flex:none;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:var(--grad);color:#fff;cursor:pointer;transition:transform .2s,filter .2s}
+form button:hover:not(:disabled){transform:scale(1.08) rotate(-6deg)}
 form button:disabled{filter:saturate(.4) brightness(.8);cursor:default}
 .note{padding:0 16px 12px;text-align:center;color:var(--muted);font-size:.74rem}
 footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font:500 .78rem var(--mono)}
 footer b{color:var(--ink)}
-@media(max-width:560px){body{font-size:1rem}.msg{max-width:92%}#list{padding:14px}.card{border-radius:22px}.back{padding:8px 13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){body{font-size:1rem}.msg{max-width:90%}#list{padding:14px}.card{border-radius:24px}.pill{padding:8px 13px}.orb{width:88px;height:88px}.grid button{padding:11px;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo" aria-hidden="true">JK</span><div><b>JK Bot</b><small><i></i>Ask about Jaydheep R</small></div></div>
-  <a class="back" href="https://portfolio-rho-roan-62.vercel.app">Portfolio ↗</a>
+  <div class="brand"><span class="logo" aria-hidden="true">JK</span><div><b>JK Bot</b><small><i></i>Online · answers only about Jaydheep</small></div></div>
+  <div class="acts">
+    <button id="reset" class="pill" type="button" aria-label="Start a new chat">↻ New chat</button>
+    <a class="pill" href="https://portfolio-rho-roan-62.vercel.app">Portfolio ↗</a>
+  </div>
 </header>
 
 <main>
   <section class="card" aria-label="Chat with JK Bot">
-    <div id="list" aria-live="polite"></div>
-    <div id="chips"></div>
+    <div id="list">
+      <div id="hero" class="hero">
+        <div class="orb" aria-hidden="true">JK</div>
+        <h1>Hi, I’m <span>JK Bot</span></h1>
+        <p>Ask me anything about Jaydheep: his skills, experience, projects, or how to hire him. Want your own chatbot built? Just ask.</p>
+        <div id="grid" class="grid"></div>
+      </div>
+    </div>
     <form id="form" autocomplete="off">
       <input id="q" maxlength="500" placeholder="Ask about Jaydheep…" enterkeyhint="send" aria-label="Your question">
       <button id="send" type="submit" aria-label="Send" disabled>
@@ -84,67 +121,113 @@ footer b{color:var(--ink)}
 <footer>Created by <b>jaydheep R (JK)</b> · FastAPI + Google Gemini</footer>
 
 <script>
-const HELLO = 'Hi! I’m JK Bot. Ask me anything about Jaydheep: his skills, experience, projects, or how to contact and hire him. Want your own chatbot built? Just ask.'
-const CHIPS = ['What does Jaydheep do?', 'Show his projects', 'Which skills does he have?', 'I want a chatbot built', 'How can I contact him?']
+const CHIPS = [['👨‍💻', 'What does Jaydheep do?'], ['🚀', 'Show his projects'], ['🧠', 'What skills does he have?'], ['💼', 'Is he open to work?'], ['🤖', 'I want a chatbot built'], ['📬', 'How can I contact him?']]
 const FAIL = 'I couldn’t reach my brain just now. Please try again, or email jaydheeprsk@gmail.com.'
 const API = '/api/chat'
-const list = document.getElementById('list'), chips = document.getElementById('chips')
-const form = document.getElementById('form'), q = document.getElementById('q'), sendBtn = document.getElementById('send')
-const history = []
-let busy = false
+const list = document.getElementById('list'), grid = document.getElementById('grid'), form = document.getElementById('form')
+const q = document.getElementById('q'), sendBtn = document.getElementById('send'), resetBtn = document.getElementById('reset')
+let history = [], busy = false, stick = true
 
-// fills a bubble with text and turns links and emails into anchors (no innerHTML, so replies can never inject HTML)
+list.addEventListener('scroll', () => { stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80 })
+const toBottom = () => { if (stick) list.scrollTop = list.scrollHeight }
+
+// links and emails become anchors (built with the DOM, never innerHTML, so a reply can't inject HTML)
 function fill(el, text) {
   text.split(/(https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.-]+)/g).forEach((part, i) => {
     if (i % 2 === 0) { el.append(part); return }
-    const m = part.match(/^(.*?)([.,;:!?)]*)$/), core = m[1], tail = m[2]
-    const a = document.createElement('a'), web = core.startsWith('http')
-    a.textContent = core
-    a.href = web ? core : 'mailto:' + core
+    const m = part.match(/^(.*?)([.,;:!?)]*)$/), core = m[1], tail = m[2], web = core.startsWith('http')
+    const a = document.createElement('a')
+    a.textContent = core; a.href = web ? core : 'mailto:' + core
     if (web) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
     el.append(a, tail)
   })
 }
-function add(role, text) {
-  const d = document.createElement('div')
-  d.className = 'msg ' + role
-  fill(d, text)
-  list.append(d)
-  list.scrollTop = list.scrollHeight
+// paragraphs and "- " bullet lists
+function rich(b, text) {
+  b.replaceChildren()
+  let ul = null
+  text.replace(/\*\*/g, '').split('\n').forEach(line => {
+    const m = line.match(/^\s*[-•*]\s+(.*)$/)
+    if (m) {
+      if (!ul) { ul = document.createElement('ul'); b.append(ul) }
+      const li = document.createElement('li'); fill(li, m[1]); ul.append(li)
+    } else {
+      ul = null
+      if (line.trim()) { const p = document.createElement('p'); fill(p, line); b.append(p) }
+    }
+  })
 }
-function typing(on) {
-  const old = document.getElementById('typing')
-  if (old) old.remove()
-  if (!on) return
-  const d = document.createElement('div')
-  d.id = 'typing'; d.className = 'msg bot typing'; d.innerHTML = '<span></span><span></span><span></span>'
-  list.append(d); list.scrollTop = list.scrollHeight
+function bubble(role) {
+  const row = document.createElement('div'); row.className = 'row ' + role
+  if (role === 'bot') { const a = document.createElement('span'); a.className = 'mini'; a.textContent = 'JK'; a.setAttribute('aria-hidden', 'true'); row.append(a) }
+  const b = document.createElement('div'); b.className = 'msg'
+  row.append(b); list.append(row)
+  return b
 }
+
 async function send(text) {
   const msg = text.trim()
   if (!msg || busy) return
-  busy = true; sendBtn.disabled = true
-  chips.remove()
-  add('user', msg); q.value = ''
-  typing(true)
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000)
-  let reply = FAIL
+  busy = true; sendBtn.disabled = true; stick = true
+  document.body.classList.add('started')
+  rich(bubble('user'), msg); q.value = ''
+  const b = bubble('bot')
+  b.classList.add('live')
+  b.innerHTML = '<span class="typing" aria-label="JK Bot is typing"><span></span><span></span><span></span></span>'
+  toBottom()
+
+  // text that has arrived so far (target) is revealed smoothly (shown), so it feels live even if the network delivers it in big pieces
+  let target = '', shown = 0, done = false
+  const finished = new Promise(resolve => {
+    const tick = () => {
+      const gap = target.length - shown
+      if (gap > 0) { shown += Math.max(1, Math.ceil(gap / 14)); rich(b, target.slice(0, shown)); toBottom() }
+      if (done && shown >= target.length) return resolve()
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  })
+
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000)
   try {
     const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg, history: history.slice(-6) }), signal: ctl.signal })
-    const data = await res.json().catch(() => ({}))
-    if (data.reply) reply = data.reply
-  } catch (e) { /* keep the friendly failure message */ }
+    const type = res.headers.get('content-type') || ''
+    if (type.includes('json') || !res.body) {
+      const data = await res.json().catch(() => null)
+      target = data && data.reply ? data.reply : FAIL + ' (code: http_' + res.status + ')'
+    } else {
+      const reader = res.body.getReader(), dec = new TextDecoder()
+      for (;;) {
+        const r = await reader.read()
+        if (r.done) break
+        target += dec.decode(r.value, { stream: true })
+      }
+      target += dec.decode()
+      if (!target.trim()) target = FAIL + ' (code: empty)'
+    }
+  } catch (e) {
+    if (!target) target = FAIL + ' (code: ' + (e && e.name === 'AbortError' ? 'timeout' : 'network') + ')'
+  }
   clearTimeout(timer)
-  typing(false)
-  add('bot', reply)
-  history.push({ role: 'user', text: msg }, { role: 'model', text: reply })
-  busy = false; sendBtn.disabled = !q.value.trim(); q.focus()
+  done = true
+  await finished
+  b.classList.remove('live'); rich(b, target)
+  history.push({ role: 'user', text: msg }, { role: 'model', text: target })
+  busy = false; sendBtn.disabled = !q.value.trim(); q.focus(); toBottom()
 }
 
-add('bot', HELLO)
-CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => send(c); chips.append(b) })
+CHIPS.forEach(([icon, label]) => {
+  const btn = document.createElement('button'); btn.type = 'button'
+  const i = document.createElement('i'); i.textContent = icon; i.setAttribute('aria-hidden', 'true')
+  btn.append(i, label); btn.onclick = () => send(label); grid.append(btn)
+})
 q.addEventListener('input', () => { sendBtn.disabled = busy || !q.value.trim() })
 form.addEventListener('submit', e => { e.preventDefault(); send(q.value) })
+resetBtn.addEventListener('click', () => {
+  if (busy) return
+  list.querySelectorAll('.row').forEach(r => r.remove())
+  history = []; document.body.classList.remove('started'); list.scrollTop = 0; q.focus()
+})
 </script>
 </body>
 </html>
